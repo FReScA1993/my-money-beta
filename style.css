@@ -276,3 +276,8 @@ svg text{stroke:none}
 .hero2-sub b{white-space:nowrap}
 .minicard b{white-space:nowrap}
 .cur{display:inline-block}
+/* light-theme checks: softer, brand gradient when paid */
+body.light .check2::before{border-color:#8b9dba;background:#f5f8fd}
+body.light .check2.on::before{background:var(--grad);border-color:transparent;box-shadow:0 4px 12px #0ea5e92e}
+body.light .check2.on{color:#04231c}
+body.light .check2.partial::before{border-color:#12b48a;background:#eafaf3}
