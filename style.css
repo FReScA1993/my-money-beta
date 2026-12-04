@@ -13,7 +13,7 @@ button.primary{background:var(--grad);color:#04231c;font-weight:800;border:0;box
 body.light button.primary{color:#fff}
 button.ghost{background:transparent;color:var(--muted)}
 button.danger{color:var(--red)}
-button.icon{display:grid;place-items:center;width:40px;min-height:40px;padding:0;flex:none;background:transparent;color:var(--muted)}
+button.icon{display:grid;place-items:center;width:44px;min-height:44px;padding:0;flex:none;background:transparent;color:var(--muted)}
 svg{width:20px;height:20px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .shell{max-width:720px;margin:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(92px + var(--safe));min-height:100dvh}
@@ -89,11 +89,14 @@ body.light .hero2{background:linear-gradient(165deg,#d8f5ec,#ffffff 70%);border-
 .listcard{padding:4px 12px}
 .item{display:flex;align-items:center;gap:10px;min-height:70px;padding:11px 0;border-bottom:1px solid var(--line);border-radius:12px}
 .item:last-child{border-bottom:0}
-.check2{width:28px;height:28px;min-height:28px;border:2px solid var(--muted);background:transparent;border-radius:50%;display:grid;place-items:center;padding:0;flex:none;transition:background .2s,border-color .2s,transform .12s}
-.check2.on{background:var(--green);color:#04231c;border-color:var(--green)}
-.check2.partial{border-color:var(--green);color:var(--green)}
-.check2 svg{width:16px;height:16px}
-.check2 .ring{width:24px;height:24px}
+.check2{width:44px;height:44px;min-height:44px;border:0;background:transparent;border-radius:50%;display:grid;place-items:center;padding:0;flex:none;position:relative;transition:transform .12s}
+.check2::before{content:'';position:absolute;width:26px;height:26px;box-sizing:border-box;border:2px solid var(--muted);border-radius:50%;transition:background .2s,border-color .2s}
+.check2.on::before{background:var(--green);border-color:var(--green)}
+.check2.partial::before{border-color:var(--green)}
+.check2.on{color:#04231c}
+.check2.partial{color:var(--green)}
+.check2 svg{width:16px;height:16px;position:relative;z-index:1}
+.check2 .ring{width:24px;height:24px;position:relative;z-index:1}
 .ring-bg{fill:none;stroke:var(--panel2);stroke-width:3.4}
 .ring-fg{fill:none;stroke:var(--green);stroke-width:3.4;stroke-linecap:round}
 .chip{width:40px;height:40px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:16px;flex:none}
@@ -107,14 +110,16 @@ body.light .hero2{background:linear-gradient(165deg,#d8f5ec,#ffffff 70%);border-
 .rep{background:transparent;color:var(--muted);padding:0;min-height:16px;width:16px;opacity:.45}
 .rep.on{color:var(--green);opacity:1}
 .rep svg{width:13px;height:13px}
-.mini{width:30px;min-height:38px;background:transparent;color:var(--muted);padding:0;flex:none;display:grid;place-items:center}
+.mini{position:relative;width:30px;min-height:38px;background:transparent;color:var(--muted);padding:0;flex:none;display:grid;place-items:center}
+.mini::after{content:'';position:absolute;inset:-6px}
 .mini svg{width:16px;height:16px}
 .sublist{padding-right:13px;border-right:2px solid var(--line);margin:2px 0 10px}
 .sublist .item{min-height:60px}
 .sublist .chip{width:32px;height:32px;border-radius:12px;font-size:13px}
 .sublist .item .name{font-size:13px}
 .sublist .item .value{font-size:13px}
-.sublist .check2{width:24px;height:24px;min-height:24px}
+.sublist .check2{width:34px;height:34px;min-height:34px}
+.sublist .check2::before{width:22px;height:22px}
 .note{font-size:11px;color:var(--orange);overflow-wrap:anywhere}
 .groupmeta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 /* nav */
@@ -128,7 +133,7 @@ body.light .nav2{box-shadow:0 -10px 30px #2a3a5a14}
 .nav2 .fab svg{width:25px;height:25px;stroke-width:2.2}
 /* tabs/empty/callout */
 .tabs{display:flex;gap:6px;margin:0 0 12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:5px}
-.tabs button{flex:1;font-size:12px;background:transparent;min-height:38px}
+.tabs button{flex:1;font-size:12px;background:transparent;min-height:44px}
 .tabs .active{background:var(--grad);color:#04231c;font-weight:800}
 body.light .tabs .active{color:#fff}
 .empty{text-align:center;padding:24px;color:var(--muted)}
@@ -197,7 +202,7 @@ input[type=checkbox]{accent-color:var(--green);width:19px;height:19px;flex:none}
 @media(min-width:620px){.shell{padding-left:24px;padding-right:24px}.modal-bg{align-items:center}.sheet{border-radius:26px;max-height:88dvh}}
 @media(max-width:360px){.shell{padding-left:9px;padding-right:9px}.item{gap:6px}.mini{width:26px}.item .value{font-size:12px}.sublist{padding-right:7px}.top2{gap:5px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.item .drag{width:26px;min-height:44px;padding:0;background:transparent;color:var(--muted);flex:none;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:grid;place-items:center;opacity:.55}
+.item .drag{position:relative;width:26px;min-height:44px;padding:0;background:transparent;color:var(--muted);flex:none;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:grid;place-items:center;opacity:.55}
 .item .drag svg{width:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .item.dragging{position:relative;z-index:5;background:var(--panel2);box-shadow:0 10px 28px rgba(0,0,0,.45);opacity:.97;border-radius:16px}
 .item.drop-before{box-shadow:0 -3px 0 0 var(--green)}
@@ -240,10 +245,9 @@ svg text{stroke:none}
 .backupbar .backupbtns button{padding:8px 12px;font-size:13px}
 @keyframes pagein{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
 .shell{animation:pagein .22s cubic-bezier(.2,.9,.3,1) both}
-.check2{position:relative}
-.check2::after{content:'';position:absolute;inset:-9px;border-radius:50%}
+
 .rep{position:relative}
-.rep::after{content:'';position:absolute;inset:-12px}
+.rep::after{content:'';position:absolute;inset:-14px}
 .historyrow{grid-template-columns:1.1fr 1fr 1fr}
 
 .trend-base{stroke:var(--line);stroke-width:1;fill:none}
@@ -255,3 +259,8 @@ svg text{stroke:none}
 .lockup .lock-tile svg{width:64%;height:64%}
 .wordmark{font-weight:800;letter-spacing:-.7px;color:var(--text)}
 .welc .lockup{margin-bottom:14px}
+
+.item .drag::after{content:'';position:absolute;inset:-9px}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brandword{font-weight:800;letter-spacing:-.6px;font-size:15px;color:var(--text);white-space:nowrap}
+@media(max-width:379px){.brandword{display:none}}
