@@ -241,7 +241,7 @@ svg text{stroke:none}
 .search::-webkit-search-cancel-button,.search::-webkit-search-decoration{display:none}
 .clearq{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:36px;min-height:36px;display:grid;place-items:center;padding:0;color:var(--muted);background:transparent}
 .clearq svg{width:16px;height:16px}
-.backupbar{display:flex;flex-direction:column;align-items:stretch;gap:10px;border-color:#f5c26b55;background:linear-gradient(180deg,#f5c26b12,transparent)}
+.backupbar{display:flex;flex-direction:column;align-items:stretch;gap:10px;border-color:#f5c26b3d;background:linear-gradient(180deg,#f5c26b0f,transparent)}
 .backupbar b{display:block;font-size:14px;margin-bottom:2px}
 .backupbar .backupbtns{display:flex;gap:8px}
 .backupbar .backupbtns button{flex:1;min-height:42px}
@@ -281,3 +281,6 @@ body.light .check2::before{border-color:#8b9dba;background:#f5f8fd}
 body.light .check2.on::before{background:var(--grad);border-color:transparent;box-shadow:0 4px 12px #0ea5e92e}
 body.light .check2.on{color:#04231c}
 body.light .check2.partial::before{border-color:#12b48a;background:#eafaf3}
+body.light .backupbar{border-color:#ead2a2;background:linear-gradient(180deg,#fdf7ea,transparent)}
+body.light .backupbar b{color:#5c4413}
+@media(max-width:360px){.tabs button{font-size:11px;padding:6px 4px;letter-spacing:-.2px}}
