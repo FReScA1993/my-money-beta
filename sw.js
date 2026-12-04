@@ -1,0 +1,13 @@
+const CACHE='my-money-beta-v2.0';
+const FILES=['./','./index.html','./style.css','./model.js','./app.js','./manifest.webmanifest'];
+const FONT_HOSTS=['fonts.googleapis.com','fonts.gstatic.com'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('my-money-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',event=>{
+if(event.request.method!=='GET')return;
+let u=new URL(event.request.url);
+if(FONT_HOSTS.includes(u.host)){event.respondWith(caches.open(CACHE).then(c=>c.match(event.request).then(r=>r||fetch(event.request).then(resp=>{if(resp.ok)c.put(event.request,resp.clone());return resp;}).catch(()=>r))));return;}
+if(u.origin!==self.location.origin)return;
+if(event.request.mode==='navigate'){event.respondWith(fetch(event.request).catch(()=>caches.match('./index.html')));return;}
+if(FILES.some(p=>new URL(p,self.registration.scope).href===u.href))event.respondWith(caches.open(CACHE).then(c=>c.match(event.request).then(r=>r||fetch(event.request))));
+});
