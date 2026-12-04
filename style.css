@@ -202,4 +202,7 @@ input[type=checkbox]{accent-color:var(--green);width:19px;height:19px;flex:none}
 
 .logo2 .mark{width:28px;height:28px}
 .welc-logo .mark{width:48px;height:48px}
-.mark circle,.mark path{fill:none;stroke:currentColor;stroke-width:38;stroke-linecap:round;stroke-linejoin:round}
+.mark .mdot{fill:currentColor;stroke:none}
+.mark path{fill:none;stroke:currentColor;stroke-width:46;stroke-linecap:round;stroke-linejoin:round}
+svg text{stroke:none}
+.bar-inc,.bar-exp{stroke:none}
