@@ -249,3 +249,9 @@ svg text{stroke:none}
 .trend-base{stroke:var(--line);stroke-width:1;fill:none}
 .trend .trend-label{fill:var(--muted);stroke:none;font-size:9px}
 .trend .tl-en{font-size:7.5px;opacity:.75}
+
+.lockup{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 10px}
+.lockup .lock-tile{box-shadow:0 10px 26px var(--glow-3)}
+.lockup .lock-tile svg{width:64%;height:64%}
+.wordmark{font-weight:800;letter-spacing:-.7px;color:var(--text)}
+.welc .lockup{margin-bottom:14px}
