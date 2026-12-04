@@ -286,3 +286,7 @@ body.light .backupbar b{color:#5c4413}
 @media(max-width:360px){.tabs button{font-size:11px;padding:6px 4px;letter-spacing:-.2px}}
 ::placeholder{color:var(--muted);opacity:1}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+/* v4.3: dark ink on the brand gradient for tab/primary text (white on #2fe0a5 was 1.79:1) */
+.tabs .active{color:#04231c}
+body.light button.primary{color:#04231c}
+body.light .tabs .active{color:#04231c}
