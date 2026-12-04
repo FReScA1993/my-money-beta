@@ -1,4 +1,4 @@
-const CACHE='my-money-beta-v2.0';
+const CACHE='my-money-beta-v2.1';
 const FILES=['./','./index.html','./style.css','./model.js','./app.js','./manifest.webmanifest'];
 const FONT_HOSTS=['fonts.googleapis.com','fonts.gstatic.com'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
